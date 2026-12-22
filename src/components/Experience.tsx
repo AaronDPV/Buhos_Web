@@ -4,7 +4,7 @@ import { experience } from "../data/content";
 
 export default function Experience() {
   return (
-    <section id="experiencia" className="overflow-x-clip bg-matcha py-20 sm:py-28">
+    <section className="overflow-x-clip bg-matcha py-20 sm:py-28">
       <div className="mx-auto max-w-5xl px-5 sm:px-6">
         <h2 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">
           La experiencia Búhos

@@ -12,7 +12,7 @@ const rise = (delay: number) => ({
 
 export default function Hero() {
   return (
-    <section id="inicio" className="relative overflow-hidden pt-14">
+    <section className="relative overflow-hidden pt-14">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-10 sm:px-6 lg:min-h-[44rem] lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-6 lg:pb-20">
         <div>
           <motion.h1
@@ -34,7 +34,7 @@ export default function Hero() {
             mientras se enfría el café.
           </motion.p>
           <motion.div {...rise(0.24)} className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button href="#carta">Ver la carta</Button>
+            <Button href="/carta">Ver la carta</Button>
             <Button href={whatsappUrl()} variant="whatsapp" external>
               Pedir por WhatsApp
             </Button>

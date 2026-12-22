@@ -52,3 +52,29 @@ export const closing = {
 
 export const orderMessage = (product: string) =>
   `Hola, Búhos Fotocafé. Quisiera pedir un ${product}, por favor.`;
+
+export const nav = [
+  { to: "/", label: "Inicio" },
+  { to: "/carta", label: "Carta" },
+  { to: "/galeria", label: "Galería" },
+  { to: "/nosotros", label: "Nosotros" },
+  { to: "/visitanos", label: "Visítanos" },
+];
+
+export const story = [
+  "Búhos Fotocafé nació de una idea simple: que una buena taza y una buena foto se parecen. Las dos piden luz, paciencia y un poco de cariño por el detalle.",
+  "Por eso cada bebida y cada postre se sirven pensando en la composición, y el local está lleno de cámaras, marcos y rincones para detenerse a mirar.",
+];
+
+export const editorial = {
+  title: "Café de especialidad, a fuego lento",
+  paragraphs: [
+    "Trabajamos café de especialidad: granos seleccionados, molienda al momento y preparaciones que respetan el sabor, del espresso al cold brew.",
+    "El local, en Zárate, está pensado para quedarse: mesas de madera, plantas, luz cálida y un ritmo tranquilo para conversar, leer o trabajar sin apuro.",
+  ],
+};
+
+export const finalBand = {
+  title: "¿Qué se te antoja hoy?",
+  text: "Mira la carta completa o pasa a vernos en Zárate.",
+};

@@ -1,8 +1,8 @@
 import { schedule } from "../data/menu";
 
 const tones = {
-  light: "bg-matcha text-espresso",
-  dark: "bg-crema/10 text-crema ring-1 ring-crema/25",
+  light: "text-espresso",
+  dark: "text-crema",
 };
 
 export default function HoursBadge({
@@ -14,10 +14,28 @@ export default function HoursBadge({
 }) {
   if (schedule.length === 0) return null;
   return (
-    <ul className={`flex flex-wrap gap-2 ${className}`}>
+    <ul className={`space-y-1 ${className}`}>
       {schedule.map((row) => (
-        <li key={row.days} className={`rounded-2xl px-3.5 py-1.5 text-sm font-medium ${tones[tone]}`}>
-          {row.days} · {row.hours}
+        <li key={row.days} className={`flex items-start gap-2 text-base font-medium ${tones[tone]}`}>
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden
+            className="mt-[3px] shrink-0 opacity-70"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          <span>
+            {row.days} ·{" "}
+            <span className="whitespace-nowrap">{row.hours}</span>
+          </span>
         </li>
       ))}
     </ul>

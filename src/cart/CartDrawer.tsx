@@ -1,5 +1,6 @@
-import { useEffect, useRef } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useBump } from "../components/useBump";
 import { formatSoles, orderMessage, useCart } from "./CartContext";
 import { whatsappUrl } from "../data/menu";
 
@@ -8,6 +9,24 @@ const curve = [0.32, 0.72, 0, 1] as const;
 export default function CartDrawer() {
   const { entries, count, total, open, setOpen, add, decrease, remove } = useCart();
   const closeRef = useRef<HTMLButtonElement>(null);
+  const reduce = useReducedMotion();
+  const bump = useBump(count);
+  const [toast, setToast] = useState<{ id: number; label: string } | null>(null);
+  const knownIds = useRef<Set<string>>(new Set());
+
+  // Aviso al añadir por primera vez un producto distinto.
+  useEffect(() => {
+    const fresh = entries.find((entry) => !knownIds.current.has(entry.id));
+    knownIds.current = new Set(entries.map((entry) => entry.id));
+    if (!fresh) return;
+    setToast({ id: Date.now(), label: fresh.label });
+  }, [entries]);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(null), 1500);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
 
   useEffect(() => {
     if (!open) return;
@@ -38,17 +57,40 @@ export default function CartDrawer() {
             exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.15 } }}
             className="fixed bottom-4 right-4 z-40 flex h-14 items-center gap-3 rounded-full bg-terracota-deep pl-4 pr-5 text-papel shadow-[0_12px_28px_-8px_rgb(59_40_32/0.6)] transition-colors duration-150 ease-snap hover:bg-[#9a4217] active:scale-[0.97]"
           >
-            <span className="relative">
-              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M5 8h14l-1 12H6L5 8z" />
-                <path d="M9 8V6a3 3 0 0 1 6 0v2" />
-              </svg>
-              <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-espresso px-1 text-xs font-bold tabular-nums">
-                {count}
+            <motion.span animate={bump} className="flex items-center gap-3">
+              <span className="relative">
+                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M5 8h14l-1 12H6L5 8z" />
+                  <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+                </svg>
+                <motion.span
+                  key={count}
+                  initial={reduce ? false : { scale: 0.7 }}
+                  animate={{ scale: [0.7, 1.1, 1] }}
+                  transition={{ duration: 0.25, ease: curve }}
+                  className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-espresso px-1 text-xs font-bold tabular-nums"
+                >
+                  {count}
+                </motion.span>
               </span>
-            </span>
-            <span className="text-base font-semibold tabular-nums">{formatSoles(total)}</span>
+              <span className="text-base font-semibold tabular-nums">{formatSoles(total)}</span>
+            </motion.span>
           </motion.button>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {toast && !open && (
+          <motion.p
+            key={toast.id}
+            role="status"
+            initial={{ opacity: 0, y: reduce ? 0 : 8 }}
+            animate={{ opacity: 1, y: 0, transition: { duration: 0.2, ease: curve } }}
+            exit={{ opacity: 0, transition: { duration: 0.15 } }}
+            className="pointer-events-none fixed bottom-[5.5rem] right-4 z-40 max-w-[calc(100vw-2rem)] truncate rounded-full bg-espresso px-4 py-2 text-sm font-medium text-crema shadow-[0_8px_20px_-8px_rgb(59_40_32/0.6)]"
+          >
+            Añadido: {toast.label}
+          </motion.p>
         )}
       </AnimatePresence>
 

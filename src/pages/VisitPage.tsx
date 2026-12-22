@@ -1,11 +1,11 @@
 import { motion } from "framer-motion";
-import Button from "./Button";
-import HoursBadge from "./HoursBadge";
+import Button from "../components/Button";
+import HoursBadge from "../components/HoursBadge";
 import { contact, schedule, scheduleFallback, whatsappUrl } from "../data/menu";
 
-export default function Visit() {
+export default function VisitPage() {
   return (
-    <section id="visitanos" className="scroll-mt-14 overflow-x-clip bg-arena py-20 sm:py-28">
+    <section className="overflow-x-clip bg-arena pb-20 pt-28 sm:pb-28 sm:pt-32">
       <div className="mx-auto grid max-w-5xl gap-10 px-5 sm:px-6 md:grid-cols-[1fr_1.1fr] md:items-center md:gap-14">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -13,9 +13,9 @@ export default function Visit() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
         >
-          <h2 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">
+          <h1 className="font-display text-5xl font-semibold leading-tight sm:text-6xl">
             Visítanos
-          </h2>
+          </h1>
           {schedule.length > 0 ? (
             <HoursBadge className="mt-4" />
           ) : (
@@ -26,7 +26,7 @@ export default function Visit() {
             <br />
             <span className="text-espresso/75">{contact.area}</span>
           </address>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row md:flex-col xl:flex-row">
             <Button href={contact.mapsUrl} external>
               Abrir en Google Maps
             </Button>
@@ -48,7 +48,7 @@ export default function Visit() {
         </motion.div>
 
         <figure className="bg-papel p-2.5 shadow-[0_12px_30px_-12px_rgb(59_40_32/0.5)]">
-          <div className="h-[280px] w-full overflow-hidden rounded-xl bg-[#E8DCCB] sm:h-[320px]">
+          <div className="h-[320px] w-full overflow-hidden rounded-xl bg-[#E8DCCB]">
             <iframe
               title="Mapa de Búhos Fotocafé en Zárate, San Juan de Lurigancho"
               src={contact.mapEmbedUrl}

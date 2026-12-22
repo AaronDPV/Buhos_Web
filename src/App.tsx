@@ -1,32 +1,27 @@
-import Header from "./components/Header";
-import Hero from "./components/Hero";
-import Essence from "./components/Essence";
-import Favorites from "./components/Favorites";
-import Menu from "./components/Menu";
-import Experience from "./components/Experience";
-import Gallery from "./components/Gallery";
-import Visit from "./components/Visit";
-import Closing from "./components/Closing";
-import Footer from "./components/Footer";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Layout from "./components/Layout";
+import HomePage from "./pages/HomePage";
+import MenuPage from "./pages/MenuPage";
+import GalleryPage from "./pages/GalleryPage";
+import AboutPage from "./pages/AboutPage";
+import VisitPage from "./pages/VisitPage";
 import { CartProvider } from "./cart/CartContext";
-import CartDrawer from "./cart/CartDrawer";
 
 export default function App() {
   return (
-    <CartProvider>
-      <Header />
-      <main>
-        <Hero />
-        <Essence />
-        <Favorites />
-        <Menu />
-        <Experience />
-        <Gallery />
-        <Visit />
-        <Closing />
-      </main>
-      <Footer />
-      <CartDrawer />
-    </CartProvider>
+    <BrowserRouter>
+      <CartProvider>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<HomePage />} />
+            <Route path="carta" element={<MenuPage />} />
+            <Route path="galeria" element={<GalleryPage />} />
+            <Route path="nosotros" element={<AboutPage />} />
+            <Route path="visitanos" element={<VisitPage />} />
+            <Route path="*" element={<HomePage />} />
+          </Route>
+        </Routes>
+      </CartProvider>
+    </BrowserRouter>
   );
 }

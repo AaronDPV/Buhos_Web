@@ -7,7 +7,7 @@ import { essence } from "../data/photos";
 export default function Essence() {
   const [active, setActive] = useState<LightboxItem | null>(null);
   return (
-    <section id="esencia" className="overflow-x-clip bg-arena py-20 sm:py-28">
+    <section className="overflow-x-clip bg-arena py-20 sm:py-28">
       <div className="mx-auto max-w-5xl px-5 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -17,11 +17,10 @@ export default function Essence() {
           className="max-w-2xl"
         >
           <h2 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">
-            Café y fotografía, a la misma mesa
+            Nuestra esencia
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-espresso/80">
-            Con calma, buena luz y un detalle que se queda en la memoria. Cada bebida y cada postre
-            tienen su propia composición.
+            Tres ideas que guían cada taza, cada postre y cada rincón del local.
           </p>
         </motion.div>
 

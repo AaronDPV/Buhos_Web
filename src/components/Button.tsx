@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
 
 type Props = {
   href: string;
@@ -21,11 +22,19 @@ export default function Button({
   external = false,
   className = "",
 }: Props) {
+  const classes = `inline-flex min-h-12 whitespace-nowrap items-center justify-center gap-2 rounded-full px-6 text-base font-semibold transition-[background-color,color,transform] duration-150 ease-snap active:scale-[0.97] ${variants[variant]} ${className}`;
+  if (!external && href.startsWith("/")) {
+    return (
+      <Link to={href} className={classes}>
+        {children}
+      </Link>
+    );
+  }
   return (
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`inline-flex min-h-12 whitespace-nowrap items-center justify-center gap-2 rounded-full px-6 text-base font-semibold transition-[background-color,color,transform] duration-150 ease-snap active:scale-[0.97] ${variants[variant]} ${className}`}
+      className={classes}
     >
       {children}
     </a>

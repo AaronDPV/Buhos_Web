@@ -9,7 +9,7 @@ const ease = [0.23, 1, 0.32, 1] as const;
 
 export default function Favorites() {
   return (
-    <section id="favoritos" className="bg-crema py-20 sm:py-28">
+    <section className="bg-crema py-20 sm:py-28">
       <div className="mx-auto max-w-5xl px-5 sm:px-6">
         <h2 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">
           Favoritos del barista

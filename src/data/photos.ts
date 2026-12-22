@@ -151,3 +151,40 @@ export const gallery = [
     text: "Porción artesanal, húmeda e intensa. Sujeta a disponibilidad.",
   },
 ];
+
+export const galleryFilters = [
+  { id: "todos", label: "Todos" },
+  { id: "cafes", label: "Cafés" },
+  { id: "frios", label: "Matcha & Fríos" },
+  { id: "postres", label: "Postres & Desayunos" },
+  { id: "espacio", label: "El Espacio" },
+] as const;
+
+export type GalleryCategory = Exclude<(typeof galleryFilters)[number]["id"], "todos">;
+
+type GalleryEntry = {
+  title: string;
+  category: GalleryCategory;
+  photo: Photo;
+  text: string;
+  item?: string;
+};
+
+export const galleryAll: GalleryEntry[] = [
+  { title: "Latte art", category: "cafes", photo: photos.latte, text: "Cappuccino con arte latte, servido con calma." },
+  { title: "La barra", category: "cafes", photo: photos.barista, text: "Cafés de especialidad preparados al momento." },
+  { title: "Frappé de caramelo", category: "cafes", photo: photos.frappe, text: "Café helado con caramelo y crema batida." },
+  { title: "Strawberry Matcha", category: "frios", photo: photos.matchaFavorito, item: "Strawberry Matcha", text: "Matcha cremoso con fresa, fresco y suave." },
+  { title: "Matcha latte", category: "frios", photo: photos.matchaCarrete, text: "Una taza verde para bajar el ritmo." },
+  { title: "Matcha helado", category: "frios", photo: photos.matchaLatte, text: "Matcha latte bien frío sobre madera cálida." },
+  { title: "Soda de limón", category: "frios", photo: photos.sodaLimon, text: "Hielo y limón para refrescar la tarde." },
+  { title: "Desayuno Búhos", category: "postres", photo: photos.croissantCarrete, item: "Búhos", text: "Café, jugo a elección y focaccia de pollo y palta." },
+  { title: "Croissant artesanal", category: "postres", photo: photos.croissantDesayuno, text: "Mantequilla, café y granos recién molidos." },
+  { title: "Affogato de lúcuma", category: "postres", photo: photos.affogatoFavorito, item: "Affogato de lúcuma", text: "Helado de lúcuma con un espresso por encima." },
+  { title: "Espresso sobre helado", category: "postres", photo: photos.affogatoCarrete, text: "El momento exacto en que se derrite todo." },
+  { title: "Torta de chocolate", category: "postres", photo: photos.torta, item: "Torta de chocolate", text: "Porción artesanal, húmeda e intensa." },
+  { title: "Cámaras de colección", category: "espacio", photo: photos.camaras, text: "Cámaras analógicas que cuentan historias." },
+  { title: "El rincón", category: "espacio", photo: photos.rincon, text: "Madera, flores y luz cálida de media tarde." },
+  { title: "Plantas y barra", category: "espacio", photo: photos.ambiente, text: "Un lugar tranquilo para conversar o trabajar." },
+  { title: "Revelando recuerdos", category: "espacio", photo: photos.fotografia, text: "Fotos antiguas y una cámara de película." },
+];
