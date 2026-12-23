@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import Button from "./Button";
 import Polaroid from "./Polaroid";
-import { brand, contact, whatsappUrl } from "../data/menu";
+import OpenStatus from "./OpenStatus";
+import { brand, contact } from "../data/menu";
 import { photos } from "../data/photos";
 
 const rise = (delay: number) => ({
@@ -14,7 +15,7 @@ export default function Hero() {
   return (
     <section className="relative overflow-hidden pt-14">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-10 sm:px-6 lg:min-h-[44rem] lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-6 lg:pb-20">
-        <div>
+        <div className="min-w-0">
           <motion.h1
             {...rise(0)}
             className="font-display text-[3.4rem] font-semibold leading-[0.95] tracking-tight text-espresso sm:text-7xl lg:text-[5.5rem]"
@@ -34,17 +35,20 @@ export default function Hero() {
             mientras se enfría el café.
           </motion.p>
           <motion.div {...rise(0.24)} className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button href="/carta">Ver la carta</Button>
-            <Button href={whatsappUrl()} variant="whatsapp" external>
-              Pedir por WhatsApp
+            <Button href="/carta" className="w-full sm:w-auto">
+              Ver la carta
+            </Button>
+            <Button href="/visitanos" variant="ghost" className="w-full sm:w-auto">
+              Cómo llegar
             </Button>
           </motion.div>
-          <motion.p {...rise(0.3)} className="mt-5 text-sm text-espresso/65">
-            {contact.address} · Zárate, SJL
-          </motion.p>
+          <motion.div {...rise(0.3)} className="mt-6 space-y-1">
+            <OpenStatus />
+            <p className="text-sm text-espresso/65">{contact.address} · Zárate, SJL</p>
+          </motion.div>
         </div>
 
-        <div className="relative mx-auto h-[25rem] w-full max-w-md sm:h-[30rem] lg:h-[34rem] lg:max-w-none">
+        <div className="relative mx-auto h-[25rem] w-full min-w-0 max-w-md sm:h-[30rem] lg:h-[34rem] lg:max-w-none">
           <Polaroid
             photo={photos.latte}
             tilt={-6}

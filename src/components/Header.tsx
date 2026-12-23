@@ -45,7 +45,7 @@ export default function Header() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-espresso/10 bg-arena">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link to="/" aria-label="Búhos Fotocafé, ir al inicio">
-          <img src="/images/logo1.png" alt="Búhos Fotocafé" className="h-9 w-auto" />
+          <img src="/images/logo-header.png" alt="Búhos Fotocafé" className="h-9 w-auto" />
         </Link>
 
         <nav aria-label="Principal" className="hidden items-center gap-1 md:flex">

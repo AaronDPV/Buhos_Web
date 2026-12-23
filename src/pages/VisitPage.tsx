@@ -1,12 +1,12 @@
 import { motion } from "framer-motion";
 import Button from "../components/Button";
-import HoursBadge from "../components/HoursBadge";
+import OpenStatus from "../components/OpenStatus";
 import { contact, schedule, scheduleFallback, whatsappUrl } from "../data/menu";
 
 export default function VisitPage() {
   return (
     <section className="overflow-x-clip bg-arena pb-20 pt-28 sm:pb-28 sm:pt-32">
-      <div className="mx-auto grid max-w-5xl gap-10 px-5 sm:px-6 md:grid-cols-[1fr_1.1fr] md:items-center md:gap-14">
+      <div className="mx-auto grid max-w-5xl min-w-0 gap-10 px-5 sm:px-6 md:grid-cols-[1fr_1.1fr] md:items-center md:gap-14">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -17,7 +17,14 @@ export default function VisitPage() {
             Visítanos
           </h1>
           {schedule.length > 0 ? (
-            <HoursBadge className="mt-4" />
+            <div className="mt-4 space-y-1">
+              <OpenStatus />
+              {schedule.map((row) => (
+                <p key={row.days} className="text-espresso/75">
+                  {row.days} · {row.hours}
+                </p>
+              ))}
+            </div>
           ) : (
             <p className="mt-4 text-espresso/75">{scheduleFallback}</p>
           )}

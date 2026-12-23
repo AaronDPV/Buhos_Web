@@ -1,9 +1,8 @@
 import { motion } from "framer-motion";
-import Button from "./Button";
 import AddButton from "../cart/AddButton";
 import { PhotoCrop, Viewfinder } from "./Polaroid";
-import { findItem, priceLabel, whatsappUrl } from "../data/menu";
-import { favorites, orderMessage } from "../data/content";
+import { findItem, priceLabel } from "../data/menu";
+import { favorites } from "../data/content";
 
 const ease = [0.23, 1, 0.32, 1] as const;
 
@@ -45,8 +44,8 @@ export default function Favorites() {
                     <Viewfinder />
                   </div>
                   <div className="px-1 pt-4">
-                    <div className="flex items-start justify-between gap-3">
-                      <h3 className="font-display text-2xl font-semibold leading-tight">
+                    <div className="flex min-w-0 items-start justify-between gap-3">
+                      <h3 className="min-w-0 font-display text-2xl font-semibold leading-tight">
                         {favorite.name}
                       </h3>
                       {data && (
@@ -55,22 +54,14 @@ export default function Favorites() {
                         </span>
                       )}
                     </div>
-                    <p className="mt-2 text-[0.95rem] leading-relaxed text-espresso/75">
-                      {favorite.text}
+                    <p className="mt-2 truncate text-[0.95rem] text-espresso/75">
+                      {favorite.short}
                     </p>
                     {data && (
                       <div className="mt-4">
                         <AddButton line={data.line} full />
                       </div>
                     )}
-                    <Button
-                      href={whatsappUrl(orderMessage(favorite.name))}
-                      variant="whatsapp"
-                      external
-                      className="mt-2 w-full"
-                    >
-                      Pedir por WhatsApp
-                    </Button>
                   </div>
                 </article>
               </motion.li>
